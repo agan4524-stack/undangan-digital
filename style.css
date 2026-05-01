@@ -1,0 +1,80 @@
+/* Custom Utility Classes */
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-sans { font-family: 'Inter', sans-serif; }
+
+.bg-gold-gradient {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.parallax-bg {
+    background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 5s linear infinite;
+}
+/* Tambahkan di baris bawah file style.css */
+#mempelai img {
+    transition: transform 0.5s ease;
+}
+
+#mempelai div:hover img {
+    transform: scale(1.1);
+}
+
+.text-gold-gradient {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* Tambahkan di style.css */
+input, select, textarea {
+    color: white;
+}
+
+#form-rsvp {
+    position: relative;
+    z-index: 10;
+}
+
+/* Animasi sederhana untuk input saat fokus */
+input:focus, textarea:focus {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+/* Tambahkan di style.css */
+.copy-notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #D4AF37;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    z-index: 100;
+    animation: fadeInOut 2s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -20px); }
+    20% { opacity: 1; transform: translate(-50%, 0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}

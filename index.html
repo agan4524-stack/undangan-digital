@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Mewah</title>
+    
+    <!-- Tailwind & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Link ke File CSS External -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Meta Tags untuk Preview WhatsApp/Sosmed -->
+<meta property="og:title" content="Undangan Pernikahan nama_pasangan & nama_pasangan">
+<meta property="og:description" content="Kami mengundang Anda untuk merayakan hari bahagia kami.">
+<meta property="og:image" content="assets/foto-preview.jpg"> <!-- Ganti dengan foto prewed -->
+<meta property="og:url" content="https://website-undangan-anda.com">
+</head>
+<body class="bg-[#0f0f0f] text-gray-200 font-sans">
+
+    <!-- Hero Section / Cover -->
+    <section id="cover" class="h-screen flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
+        <div class="parallax-bg absolute inset-0 z-0"></div>
+        <div class="relative z-10">
+            <h2 class="text-[#D4AF37] tracking-[0.3em] mb-4 uppercase text-sm">The Wedding of</h2>
+            <h1 class="font-serif text-6xl md:text-8xl text-[#D4AF37] mb-6">nama_pasangan & nama_pasangan</h1>
+            <p class="text-lg mb-8 italic">01 . 01 . 2027</p>
+            <button onclick="bukaUndangan()" class="bg-gold-gradient text-black font-bold py-3 px-8 rounded-full hover:scale-105 transition-all duration-300 shadow-lg">
+                Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="py-20 bg-[#161616] text-center">
+        <h3 class="font-serif text-3xl text-[#D4AF37] mb-10">Menuju Hari Bahagia</h3>
+        <div class="flex justify-center gap-4 md:gap-8">
+            <div class="glass p-4 rounded-lg w-20 md:w-28 border border-[#D4AF37]/30">
+                <span id="days" class="text-3xl font-bold block text-white">00</span>
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Hari</span>
+            </div>
+            <div class="glass p-4 rounded-lg w-20 md:w-28 border border-[#D4AF37]/30">
+                <span id="hours" class="text-3xl font-bold block text-white">00</span>
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Jam</span>
+            </div>
+            <div class="glass p-4 rounded-lg w-20 md:w-28 border border-[#D4AF37]/30">
+                <span id="minutes" class="text-3xl font-bold block text-white">00</span>
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Menit</span>
+            </div>
+            <div class="glass p-4 rounded-lg w-20 md:w-28 border border-[#D4AF37]/30">
+                <span id="seconds" class="text-3xl font-bold block text-white">00</span>
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Detik</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Control (Hidden initially) -->
+    <div id="audio-container" class="hidden fixed bottom-6 right-6 z-50">
+        <button onclick="toggleMusic()" class="bg-gold-gradient p-3 rounded-full shadow-2xl animate-spin-slow">
+            <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Section: Profil Mempelai -->
+<section id="mempelai" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+        <h3 class="font-serif text-3xl text-[#D4AF37] mb-12" data-aos="fade-up">Mempelai</h3>
+        
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Mempelai Pria -->
+            <div class="space-y-4">
+                <div class="w-48 h-48 mx-auto rounded-full border-4 border-[#D4AF37] overflow-hidden">
+                    <img src="https://via.placeholder.com/400x400" alt="Mempelai Pria" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-serif text-4xl text-[#D4AF37]">nama_pasangan</h4>
+                <p class="text-sm font-light tracking-widest uppercase">Putra dari</p>
+                <p class="font-semibold text-lg">Bpk. nama_ayah & Ibu nama_ibu</p>
+            </div>
+
+            <!-- Mempelai Wanita -->
+            <div class="space-y-4">
+                <div class="w-48 h-48 mx-auto rounded-full border-4 border-[#D4AF37] overflow-hidden">
+                    <img src="https://via.placeholder.com/400x400" alt="Mempelai Wanita" class="w-full h-full object-cover">
+                </div>
+                <h4 class="font-serif text-4xl text-[#D4AF37]">nama_pasangan</h4>
+                <p class="text-sm font-light tracking-widest uppercase">Putri dari</p>
+                <p class="font-semibold text-lg">Bpk. nama_ayah & Ibu nama_ibu</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Detail Acara -->
+<section id="acara" class="py-20 bg-[#161616] px-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Akad -->
+            <div class="glass p-8 rounded-2xl text-center border-t-4 border-[#D4AF37] hover:scale-105 transition-all">
+                <h4 class="font-serif text-3xl text-[#D4AF37] mb-4">Akad Nikah</h4>
+                <div class="mb-6 space-y-2">
+                    <p class="font-bold text-xl">Minggu, 01 Jan 2027</p>
+                    <p>08.00 - 10.00 WIB</p>
+                </div>
+                <p class="italic mb-6 text-gray-400">Masjid Raya Kencana<br>Jl. Melati No. 123, Jakarta</p>
+                <a href="https://maps.google.com" target="_blank" class="inline-block border border-[#D4AF37] text-[#D4AF37] px-8 py-2 rounded-full hover:bg-gold-gradient hover:text-black transition duration-300">Google Maps</a>
+            </div>
+
+            <!-- Resepsi -->
+            <div class="glass p-8 rounded-2xl text-center border-t-4 border-[#D4AF37] hover:scale-105 transition-all">
+                <h4 class="font-serif text-3xl text-[#D4AF37] mb-4">Resepsi</h4>
+                <div class="mb-6 space-y-2">
+                    <p class="font-bold text-xl">Minggu, 01 Jan 2027</p>
+                    <p>11.00 - Selesai</p>
+                </div>
+                <p class="italic mb-6 text-gray-400">Grand Ballroom Hotel<br>Jl. Mawar No. 45, Jakarta</p>
+                <a href="https://maps.google.com" target="_blank" class="inline-block border border-[#D4AF37] text-[#D4AF37] px-8 py-2 rounded-full hover:bg-gold-gradient hover:text-black transition duration-300">Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Galeri -->
+<section id="galeri" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+        <h3 class="font-serif text-3xl text-[#D4AF37] text-center mb-12">Momen Bahagia</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- Ganti src dengan foto prewedding Anda -->
+            <div class="overflow-hidden rounded-lg h-64 shadow-xl">
+                <img src="https://via.placeholder.com/600x800" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Prewedding 1">
+            </div>
+            <div class="overflow-hidden rounded-lg h-64 shadow-xl">
+                <img src="https://via.placeholder.com/600x400" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Prewedding 2">
+            </div>
+            <div class="overflow-hidden rounded-lg h-64 shadow-xl md:row-span-2 md:h-full">
+                <img src="https://via.placeholder.com/600x1200" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Prewedding 3">
+            </div>
+            <div class="overflow-hidden rounded-lg h-64 shadow-xl">
+                <img src="https://via.placeholder.com/600x400" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Prewedding 4">
+            </div>
+            <div class="overflow-hidden rounded-lg h-64 shadow-xl">
+                <img src="https://via.placeholder.com/600x800" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Prewedding 5">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: RSVP -->
+<section id="rsvp" class="py-20 bg-[#161616] px-4">
+    <div class="max-w-2xl mx-auto glass p-8 md:p-12 rounded-3xl border border-[#D4AF37]/20">
+        <h3 class="font-serif text-3xl text-[#D4AF37] text-center mb-8">Konfirmasi Kehadiran</h3>
+        <form id="form-rsvp" class="space-y-6">
+            <div>
+                <label class="block text-sm uppercase tracking-widest text-[#D4AF37] mb-2">Nama Lengkap</label>
+                <input type="text" name="nama" required class="w-full bg-[#0f0f0f] border border-[#D4AF37]/30 rounded-lg p-3 focus:border-[#D4AF37] outline-none transition">
+            </div>
+            <div>
+                <label class="block text-sm uppercase tracking-widest text-[#D4AF37] mb-2">Jumlah Tamu</label>
+                <select name="jumlah" class="w-full bg-[#0f0f0f] border border-[#D4AF37]/30 rounded-lg p-3 focus:border-[#D4AF37] outline-none transition">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                    <option value="4">4 Orang</option>
+                    <option value="5">5 Orang</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm uppercase tracking-widest text-[#D4AF37] mb-2">Kehadiran</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="status" value="Hadir" checked class="accent-[#D4AF37]"> Hadir
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="status" value="Tidak Hadir" class="accent-[#D4AF37]"> Berhalangan
+                    </label>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm uppercase tracking-widest text-[#D4AF37] mb-2">Pesan & Doa</label>
+                <textarea name="pesan" rows="4" class="w-full bg-[#0f0f0f] border border-[#D4AF37]/30 rounded-lg p-3 focus:border-[#D4AF37] outline-none transition" placeholder="Tuliskan doa restu Anda..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-gold-gradient text-black font-bold py-4 rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition duration-300 uppercase tracking-widest">
+                Kirim Konfirmasi
+            </button>
+        </form>
+    </div>
+</section>
+<!-- Section: Digital Gift -->
+<section id="gift" class="py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+        <h3 class="font-serif text-3xl text-[#D4AF37] mb-6">Digital Gift</h3>
+        <p class="mb-10 text-gray-400">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan kasih Anda, Anda dapat memberi kado secara cashless.</p>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Bank 1 -->
+            <div class="glass p-8 rounded-2xl border border-[#D4AF37]/20">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA" class="h-8 mx-auto mb-4 filter brightness-200">
+                <p class="text-[#D4AF37] font-bold tracking-widest mb-1">BANK BCA</p>
+                <p class="text-xl mb-4">........</p>
+                <p class="text-sm uppercase tracking-wider">a.n nama_pemilik</p>
+                <button onclick="copyAccount('........')" class="mt-4 text-xs border border-[#D4AF37] text-[#D4AF37] px-4 py-1 rounded-full hover:bg-[#D4AF37] hover:text-black transition">Salin Rekening</button>
+            </div>
+
+            <!-- E-Wallet / Bank 2 -->
+            <div class="glass p-8 rounded-2xl border border-[#D4AF37]/20">
+                <div class="h-8 flex items-center justify-center mb-4 text-[#D4AF37] font-bold text-2xl italic">DANA</div>
+                <p class="text-[#D4AF37] font-bold tracking-widest mb-1">DANA / NOMOR HP</p>
+                <p class="text-xl mb-4">........</p>
+                <p class="text-sm uppercase tracking-wider">a.n nama_pemilik</p>
+                <button onclick="copyAccount('........')" class="mt-4 text-xs border border-[#D4AF37] text-[#D4AF37] px-4 py-1 rounded-full hover:bg-[#D4AF37] hover:text-black transition">Salin Nomor</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-16 bg-[#0a0a0a] border-t border-[#D4AF37]/10 text-center">
+    <div class="max-w-xl mx-auto px-4">
+        <h2 class="font-serif text-4xl text-[#D4AF37] mb-4">nama_pasangan & nama_pasangan</h2>
+        <p class="text-sm text-gray-500 mb-8 italic">"Demikianlah mereka bukan lagi dua, melainkan satu."</p>
+        <p class="text-[10px] uppercase tracking-[0.4em] text-gray-600">Dibuat dengan ❤️ oleh someone</p>
+    </div>
+</footer>
+<audio id="weddingAudio" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+</audio>
+
+    <!-- Link ke File JS External -->
+    <script src="script.js"></script>
+</body>
+</html>
